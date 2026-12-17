@@ -26,3 +26,13 @@ Thumbs.db
 *.bak
 *.swp
 *~
+
+# Local files
+docker-compose.yml.backup
+.env
+**/target/
+**/node_modules/
+**/uploads/
+**/helpanimal-photos/
+*.dump
+*.bak

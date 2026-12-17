@@ -1,109 +1,86 @@
-# 🩺 COMPTES VÉTÉRINAIRES - MEDIVET CONNECT
+# Comptes Vétérinaires — MediVet Connect
 
-## 📋 COMPTES VÉTÉRINAIRES DISPONIBLES
-
-### ✅ **COMPTE 1 - Vétérinaire de Test Principal**
-
-```
-📧 Email    : vet.test@medivet.fr
-🔑 Password : password123
-👤 Nom      : Test Vet
-🏥 Rôle     : VETERINAIRE
-```
-
-**Accès après connexion :** Page `/dashboard` (tableau de bord vétérinaire)
+Ce document liste les comptes vétérinaires disponibles pour les tests, les fonctionnalités accessibles par rôle, et les procédures pour créer de nouveaux comptes.
 
 ---
 
-### ✅ **COMPTE 2 - Vétérinaire Sophie Martin**
+## Comptes disponibles
 
-```
-📧 Email    : vet2@medivet.fr
-🔑 Password : password123
-👤 Nom      : Sophie Martin
-🏥 Rôle     : VETERINAIRE
-```
+### Compte principal de test
 
-**Accès après connexion :** Page `/dashboard` avec rendez-vous et missions
+| Champ        | Valeur                  |
+|--------------|-------------------------|
+| Email        | `vet.test@medivet.fr`   |
+| Mot de passe | `password123`           |
+| Nom          | Test Vet                |
+| Rôle         | `VETERINAIRE`           |
 
----
-
-### 📊 **COMPTES VÉTÉRINAIRES SUPPLÉMENTAIRES**
-
-| Email | Nom | Prénom | Mot de passe | Statut |
-|-------|-----|--------|--------------|--------|
-| vet.152620@medivet.test | Martin | Bob | password123 | ✅ Actif |
-| vet.152915@medivet.test | Martin | Bob | password123 | ✅ Actif |
-| vet.153539@medivet.test | Martin | Bob | password123 | ✅ Actif |
-| vet.153959@medivet.test | Martin | Bob | password123 | ✅ Actif |
+Après connexion, ce compte redirige automatiquement vers `/dashboard`.
 
 ---
 
-## 🔐 RECOMMANDATION
+### Sophie Martin
 
-**Utilisez le compte principal pour les tests :**
+| Champ        | Valeur              |
+|--------------|---------------------|
+| Email        | `vet2@medivet.fr`   |
+| Mot de passe | `password123`       |
+| Nom          | Sophie Martin       |
+| Rôle         | `VETERINAIRE`       |
 
-```json
-{
-  "email": "vet.test@medivet.fr",
-  "motDePasse": "password123"
-}
-```
-
----
-
-## 🎯 FONCTIONNALITÉS ACCESSIBLES (Rôle VETERINAIRE)
-
-✅ **Tableau de bord vétérinaire** (`/dashboard`)
-- Consulter ses rendez-vous
-- Gérer ses disponibilités
-- Voir les missions de sauvetage
-
-✅ **Missions HelpAnimal/RescueCoordination**
-- Accepter des missions de sauvetage
-- Suivre les interventions en temps réel
-- Mettre à jour le statut des missions
-
-✅ **Dossiers médicaux PetPass**
-- Consulter les carnets de santé (avec autorisation)
-- Ajouter des comptes rendus médicaux
-- Enregistrer les vaccinations et traitements
-
-✅ **Rendez-vous VetBooking**
-- Gérer son agenda
-- Confirmer/annuler des rendez-vous
-- Voir la liste d'attente
-
-❌ **Accès interdits** (redirection automatique)
-- Page `/pets` (réservée aux propriétaires)
-- Fonctionnalités d'adoption (réservées aux propriétaires)
+Tableau de bord avec rendez-vous et missions actives.
 
 ---
 
-## 📱 TEST DE CONNEXION
+### Comptes supplémentaires
 
-### Via l'interface web (http://localhost:4200)
+| Email                       | Nom    | Prénom | Mot de passe  | Statut |
+|-----------------------------|--------|--------|---------------|--------|
+| `vet.152620@medivet.test`   | Martin | Bob    | `password123` | Actif  |
+| `vet.152915@medivet.test`   | Martin | Bob    | `password123` | Actif  |
+| `vet.153539@medivet.test`   | Martin | Bob    | `password123` | Actif  |
+| `vet.153959@medivet.test`   | Martin | Bob    | `password123` | Actif  |
 
-1. Ouvrir http://localhost:4200
-2. Cliquer sur "Connexion"
-3. Entrer :
-   - Email : `vet.test@medivet.fr`
-   - Mot de passe : `password123`
-4. Cliquer "Se connecter"
-5. ✅ Redirection automatique vers `/dashboard`
+---
 
-### Via API REST
+## Fonctionnalités par rôle
+
+| Fonctionnalité                      | Propriétaire          | Vétérinaire           |
+|-------------------------------------|-----------------------|-----------------------|
+| Page d'accueil après connexion      | `/pets`               | `/dashboard`          |
+| Créer un signalement HelpAnimal     | ✅                    | ✅                    |
+| Accepter des missions de sauvetage  | ❌                    | ✅                    |
+| Gérer ses animaux (PetPass)         | ✅                    | ❌                    |
+| Consulter des dossiers médicaux     | Ses animaux seulement | Avec autorisation     |
+| Prendre un rendez-vous              | ✅                    | ❌                    |
+| Gérer ses disponibilités            | ❌                    | ✅                    |
+| Adopter un animal                   | ✅                    | ❌                    |
+
+---
+
+## Connexion
+
+### Interface web
+
+1. Ouvrir [http://localhost:4200](http://localhost:4200)
+2. Cliquer sur **Connexion**
+3. Saisir les identifiants du compte principal
+4. Cliquer **Se connecter** — redirection automatique vers `/dashboard`
+
+### API REST
 
 ```bash
-# Connexion
 curl -X POST http://localhost:8080/api/v1/auth/connexion \
   -H "Content-Type: application/json" \
   -d '{
     "email": "vet.test@medivet.fr",
     "motDePasse": "password123"
   }'
+```
 
-# Réponse attendue:
+Réponse attendue :
+
+```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "utilisateur": {
@@ -118,24 +95,9 @@ curl -X POST http://localhost:8080/api/v1/auth/connexion \
 
 ---
 
-## 🆚 COMPARAISON AVEC COMPTE PROPRIÉTAIRE
+## Créer un nouveau vétérinaire
 
-| Fonctionnalité | Propriétaire | Vétérinaire |
-|----------------|--------------|-------------|
-| Page d'accueil après login | `/pets` | `/dashboard` |
-| Créer signalement HelpAnimal | ✅ | ✅ |
-| Accepter missions sauvetage | ❌ | ✅ |
-| Gérer ses animaux PetPass | ✅ | ❌ |
-| Consulter dossiers médicaux | Ses animaux uniquement | Avec autorisation |
-| Prendre rendez-vous | ✅ | ❌ |
-| Gérer disponibilités RDV | ❌ | ✅ |
-| Adopter un animal | ✅ | ❌ |
-
----
-
-## 🔧 SI BESOIN DE CRÉER UN NOUVEAU VÉTÉRINAIRE
-
-**Via l'API d'inscription :**
+### Via l'API d'inscription
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/auth/inscription \
@@ -151,15 +113,15 @@ curl -X POST http://localhost:8080/api/v1/auth/inscription \
   }'
 ```
 
-**Via PostgreSQL directement :**
+### Via PostgreSQL
+
+```bash
+docker exec -it medivet-auth-db psql -U auth_user -d auth_db
+```
 
 ```sql
--- Se connecter à auth_db
-docker exec -it medivet-auth-db psql -U auth_user -d auth_db
-
--- Insérer un vétérinaire
--- Note: Le mot de passe doit être haché avec BCrypt
--- password123 haché = $2a$10$...
+-- Le mot de passe doit être haché avec BCrypt avant insertion.
+-- Hash de "password123" : $2a$10$8jgj0fiiw6ok/VmolCjDuewO9yQq9psY/k2JiPeJWkW4YbOKs1sS.
 
 INSERT INTO utilisateurs (email, mot_de_passe, nom, prenom, role, telephone, adresse)
 VALUES (
@@ -175,20 +137,11 @@ VALUES (
 
 ---
 
-## ✅ RÉSUMÉ COMPTE RECOMMANDÉ
+## Compte recommandé pour les tests
 
 ```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   COMPTE VÉTÉRINAIRE DE TEST
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-📧 vet.test@medivet.fr
-🔑 password123
-
-Accès dashboard vétérinaire
-Missions de sauvetage activées
-Consultation dossiers médicaux
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Email        : vet.test@medivet.fr
+Mot de passe : password123
 ```
 
-**Utilisez ce compte pour tester les scénarios vétérinaires !** 🩺
+Ce compte donne accès au tableau de bord vétérinaire, aux missions de sauvetage, à la gestion des rendez-vous et à la consultation des dossiers médicaux (avec autorisation).
